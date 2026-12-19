@@ -37,6 +37,8 @@ void UFPSBrainComponent::BeginPlay()
 
 	
 
+	
+
 	ChangeMovementState(NewObject<UIdleState>(this));
 
 	UE_LOG(LogFPSBrain, Log, TEXT("UFPSBrainComponent: Initializing IdleState"));
@@ -266,6 +268,7 @@ bool UFPSBrainComponent::CanJump()
 {
 	if (PlayerCharacterRef->IsGrounded())
 	{
+		// if the current state is crouch state
 		if(IsCurrentState(UCrouchState::StaticClass()))
 		{
 			if (!CurrentMoveInput.IsNearlyZero())
@@ -281,7 +284,9 @@ bool UFPSBrainComponent::CanJump()
 				return false;
 			}
 		}
-		else
+		//if(iS mantleable)
+
+
 		{
 			return true;
 		}
@@ -313,6 +318,26 @@ void UFPSBrainComponent::HandleJumpLanding()
 			TryWalk();
 		}
 	}
+}
+
+bool UFPSBrainComponent::TryMantle()
+{
+	
+}
+
+bool UFPSBrainComponent::CanMantle()
+{
+
+}
+
+bool UFPSBrainComponent::TryVault()
+{
+
+}
+
+bool UFPSBrainComponent::CanVault()
+{
+
 }
 
 
@@ -443,4 +468,30 @@ FName UFPSBrainComponent::GetCurrentMovementStateName() const
 		return CurrentMovementState->GetStateName();
 
 	}
+}\
+
+void UFPSBrainComponent::DetermineTraversalAction()
+{
+	bool CanTraverse = PlayerCharacterRef->CanTraverse();
+
+	if (CanTraverse)
+	{
+		/* if(canvault)
+		{
+		
+			Tryvault()
+
+		}
+
+		if (CanMantle)
+			{
+				
+				TryMantle()
+
+			}
+		*/
+	}
+
+	TryJump();
+
 }

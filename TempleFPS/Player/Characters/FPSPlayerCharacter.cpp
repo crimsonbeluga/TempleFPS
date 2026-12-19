@@ -11,6 +11,7 @@
 #include "../../ActorComponents/UCharacterAudioComponent.h"
 #include "../../Characters/BaseCharacter.h"
 #include "../../Weapons/WeaponTypes/PrimaryWeapons/BarrettM82Weapon.h"
+#include "../../ActorComponents/TraversalComponent.h"
 
 
 
@@ -47,7 +48,7 @@ AFPSPlayerCharacter::AFPSPlayerCharacter()
 	PlayerCamera->bUsePawnControlRotation = false;
 	PlayerCamera->FieldOfView = DefaultFieldOfView;
 
-
+	UTraversalComponent* TravComponent = CreateDefaultSubobject<UTraversalComponent>(TEXT("TraversalComponent"));
 
 	
 
@@ -442,4 +443,22 @@ void AFPSPlayerCharacter::FinishInteraction()
 
 
 
+}
+
+
+//bool AFPSPlayerCharacter::TryTraverse()
+//{
+
+//}
+
+bool AFPSPlayerCharacter::CanTraverse()
+{
+	AActor* DetectedObstacle = TravComponent->DetectObstacle();
+
+	if (!IsValid(DetectedObstacle))
+	{
+		return true;
+	}
+
+	return false;
 }

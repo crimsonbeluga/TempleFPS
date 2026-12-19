@@ -318,7 +318,7 @@ void AFPSPlayerController::Input_Crouch_End(const FInputActionValue& Value)
 
 void AFPSPlayerController::Input_Jump_Start(const FInputActionValue& Value)
 {
-	PlayerBrain->TryJump();
+	PlayerBrain->DetermineTraversalAction();
 	UE_LOG(LogTemp, Log, TEXT("Input_Jump_Start called"));
 }
 

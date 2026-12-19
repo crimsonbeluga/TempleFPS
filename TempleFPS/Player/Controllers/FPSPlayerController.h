@@ -167,6 +167,9 @@ protected:
 	UFUNCTION(BlueprintCallable, Category = "Actions")
 	void Input_Crouch_End(const FInputActionValue& Value);
 
+
+	UFUNCTION(BlueprintCallable, Category = "Actions")
+	void Input_DetermineTraversal_Action(const FInputActionValue& Value);
 	// Jump
 	UFUNCTION(BlueprintCallable, Category = "Actions")
 	void Input_Jump_Start(const FInputActionValue& Value);

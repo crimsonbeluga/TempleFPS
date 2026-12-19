@@ -4,6 +4,7 @@
 #include "Components/ActorComponent.h"
 #include "FPSBrainComponent.generated.h"
 
+
 DECLARE_LOG_CATEGORY_EXTERN(LogFPSBrain, Log, All); 
 DECLARE_LOG_CATEGORY_EXTERN(LogMovementState, Log, All);
 
@@ -18,6 +19,7 @@ class UCrouchState;
 class UProneState;
 class USlideState;
 class UStandState;
+
 
 UCLASS(ClassGroup = (Custom), meta = (BlueprintSpawnableComponent))
 class TEMPLEFPS_API UFPSBrainComponent : public UActorComponent
@@ -53,6 +55,7 @@ public:
 	UFUNCTION(BlueprintPure, Category = "MovementState")
 	FName GetCurrentMovementStateName() const;	
 
+	void DetermineTraversalAction();
 
 	bool BufferingSlowWalk = false;
 
@@ -83,6 +86,14 @@ public:
 
 	void HandleJumpLanding();
 
+	bool TryMantle();
+
+	bool CanMantle();
+
+	bool TryVault();
+
+	bool CanVault();
+
 	bool TryCrouch();
 
 	bool CanCrouch();
@@ -101,6 +112,9 @@ public:
 	void ChangeMovementState(UBaseMovementState* NewState);
 
 private:
+
+
+	TraversalComponent* TravComponent = nullptr;
 
 	void SetMoveInput(const FVector2D& MoveInput);
 

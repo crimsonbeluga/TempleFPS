@@ -16,6 +16,7 @@ class AWeaponBase;
 class UHealthComponent;
 class UDeathComponent;
 class UUCharacterAudioComponent;
+class UTraversalComponent;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(
 	FOnInteractionChanged,
@@ -64,6 +65,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UFPSBrainComponent* BrainComponent = nullptr;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UTraversalComponent* TravComponent = nullptr;
+
 	AActor* CurrentInteractableActor = nullptr;
 
 	UInventoryComponent* GetInventoryComponent() const;
@@ -90,6 +94,9 @@ public:
 	);
 
 	float SpringArmTargetArmLength = 300.f;
+
+
+	bool CanTraverse();
 
 	UFUNCTION(BlueprintCallable)
 	void AttachWeaponToCharacter(AWeaponBase* WeaponToAttach);
