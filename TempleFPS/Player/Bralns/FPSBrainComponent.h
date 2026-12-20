@@ -12,6 +12,7 @@ DECLARE_LOG_CATEGORY_EXTERN(LogMovementState, Log, All);
 
 class AFPSPlayerCharacter;
 class UBaseMovementState;
+class UTraversalComponent;
 class UJumpState;
 class UMantleState;
 class USprintState;
@@ -42,6 +43,8 @@ public:
 	// Owner refs
 	UPROPERTY(BlueprintReadOnly, Category = "Brain")
 	AFPSPlayerCharacter* PlayerCharacterRef = nullptr;
+
+	UTraversalComponent TraverseComponent;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Brain")
 	UBaseMovementState* CurrentMovementState = nullptr;
@@ -113,8 +116,6 @@ public:
 
 private:
 
-
-	TraversalComponent* TravComponent = nullptr;
 
 	void SetMoveInput(const FVector2D& MoveInput);
 

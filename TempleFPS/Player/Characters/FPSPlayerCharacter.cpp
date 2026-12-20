@@ -48,7 +48,7 @@ AFPSPlayerCharacter::AFPSPlayerCharacter()
 	PlayerCamera->bUsePawnControlRotation = false;
 	PlayerCamera->FieldOfView = DefaultFieldOfView;
 
-	UTraversalComponent* TravComponent = CreateDefaultSubobject<UTraversalComponent>(TEXT("TraversalComponent"));
+	TravComponent = CreateDefaultSubobject<UTraversalComponent>(TEXT("TraversalComponent"));
 
 	
 

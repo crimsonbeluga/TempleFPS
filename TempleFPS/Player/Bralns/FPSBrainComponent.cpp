@@ -1,5 +1,6 @@
 #include "FPSBrainComponent.h"
 #include "../Characters/FPSPlayerCharacter.h"
+#include "../../ActorComponents/TraversalComponent.h"
 #include "../FiniteStateMachines/MovementStates/BaseMovementState.h"
 #include "../FiniteStateMachines/MovementStates/JumpState.h"
 #include "../FiniteStateMachines/MovementStates/MantleState.h"
@@ -11,6 +12,7 @@
 #include "../FiniteStateMachines/MovementStates/IdleState.h"
 #include "../FiniteStateMachines/MovementStates/WalkState.h"
 #include "../FiniteStateMachines/MovementStates/SlowWalkState.h"
+
 
 DEFINE_LOG_CATEGORY(LogFPSBrain);
 DEFINE_LOG_CATEGORY(LogMovementState);
@@ -34,6 +36,7 @@ void UFPSBrainComponent::BeginPlay()
 	}
 
 	PlayerCharacterRef->BrainComponent = this;
+
 
 	
 
@@ -472,7 +475,8 @@ FName UFPSBrainComponent::GetCurrentMovementStateName() const
 
 void UFPSBrainComponent::DetermineTraversalAction()
 {
-	bool CanTraverse = PlayerCharacterRef->CanTraverse();
+	bool CanTraverse = PlayerCharacterRef->TravComponent->CanTraverse();
+
 
 	if (CanTraverse)
 	{
